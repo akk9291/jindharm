@@ -1,0 +1,40 @@
+name: Build composer.lock and deploy branch (PHP 8.1)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['composer.json', '.github/workflows/composer-lock.yml']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: mbstring, intl, pdo_sqlite, gd, zip, bcmath
+          tools: composer:v2
+      - name: Resolve dependencies for PHP 8.1
+        run: |
+          composer update --no-interaction --no-dev --no-scripts --prefer-dist -vv 2>&1 | tail -40
+          test -f composer.lock
+      - name: Commit composer.lock to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add composer.lock
+          git diff --cached --quiet || git commit -m "Update composer.lock for PHP 8.1 [skip ci]"
+          git push origin HEAD:main
+      - name: Build deploy branch with vendor/
+        run: |
+          composer install --no-interaction --no-dev --no-scripts --prefer-dist --optimize-autoloader
+          git checkout -B deploy
+          sed -i '/^\/vendor$/d' .gitignore
+          git mv composer.json composer.json.dist
+          git mv composer.lock composer.lock.dist
+          find vendor -name .git -type d -prune -exec rm -rf {} +
+          git add -A
+          git commit -q -m "Deploy build with vendor (PHP 8.1) from ${GITHUB_SHA::7}"
+          git push -f origin deploy
