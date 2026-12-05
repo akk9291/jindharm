@@ -13,6 +13,7 @@ use App\Models\AlbumPhoto;
 use App\Models\DailyQuote;
 use App\Models\Category;
 use Carbon\Carbon;
+use App\Support\Tirth;
 
 class HomeController extends Controller
 {
@@ -137,80 +138,20 @@ class HomeController extends Controller
             ->get();
 
         // 12. Tirth Kshetra & Temple Directory Data
-        $tirthList = [
-            [
-                'id' => 1,
-                'name' => 'श्री सम्मेद शिखर जी महातीर्थ',
-                'state' => 'झारखण्ड (गिरिडीह)',
-                'tirthankara' => '२० तीर्थंकरों की निर्वाण भूमि',
-                'description' => 'जैन धर्म का सर्वोच्च एवं सर्वोत्कृष्ट सिद्धक्षेत्र जहां से बीस तीर्थंकर मोक्ष पधारे।',
-                'phone' => '+91 6558 232235',
-                'manager' => 'दिगम्बर जैन संस्थान, मधुबन',
-                'image' => '/images/jain/temple_shikhar.jpg',
-                'map_query' => 'Shikharji Madhuban Jharkhand',
-                'is_featured' => true,
-            ],
-            [
-                'id' => 2,
-                'name' => 'श्री कुण्डलपुर महातीर्थ क्षेत्र',
-                'state' => 'मध्य प्रदेश (दमोह)',
-                'tirthankara' => 'श्री 1008 बड़े बाबा (ऋषभदेव)',
-                'description' => 'विश्व प्रसिद्ध अतिशय क्षेत्र जहां बड़े बाबा की अलौकिक पद्मासन प्रतिमा एवं भव्य सहस्रकूट जिनालय स्थित है।',
-                'phone' => '+91 7812 284224',
-                'manager' => 'कुण्डलपुर क्षेत्र प्रबंधक कार्यालय',
-                'image' => '/images/jain/tirthankara_idol.jpg',
-                'map_query' => 'Kundalpur Damoh Madhya Pradesh',
-                'is_featured' => true,
-            ],
-            [
-                'id' => 3,
-                'name' => 'श्री गिरनार जी सिद्धक्षेत्र',
-                'state' => 'गुजरात (जूनागढ़)',
-                'tirthankara' => 'भगवान नेमिनाथ (२२वें तीर्थंकर)',
-                'description' => 'भगवान नेमिनाथ की दीक्षा, केवलज्ञान एवं पावन मोक्ष स्थली (५वीं टोंक)।',
-                'phone' => '+91 285 2621008',
-                'manager' => 'श्री दिगम्बर जैन धर्मशाला, जूनागढ़',
-                'image' => '/images/jain/temple_shikhar.jpg',
-                'map_query' => 'Girnarji Junagadh Gujarat',
-                'is_featured' => true,
-            ],
-            [
-                'id' => 4,
-                'name' => 'श्री पावापुरी जी जलमंदिर',
-                'state' => 'बिहार (नालंदा)',
-                'tirthankara' => 'भगवान महावीर स्वामी (२४वें तीर्थंकर)',
-                'description' => 'अंतिम तीर्थंकर भगवान महावीर स्वामी की पावन निर्वाण भूमि एवं कमल सरोवर के मध्य स्थित भव्य जलमंदिर।',
-                'phone' => '+91 6112 274205',
-                'manager' => 'श्री दिगम्बर जैन पावापुरी ट्रस्ट',
-                'image' => '/images/jain/tirthankara_idol.jpg',
-                'map_query' => 'Pawapuri Jalmandir Nalanda Bihar',
-                'is_featured' => true,
-            ],
-            [
-                'id' => 5,
-                'name' => 'श्री श्रवणबेलगोला तीर्थ',
-                'state' => 'कर्नाटक (हासन)',
-                'tirthankara' => 'भगवान बाहुबली (गोमटेश्वर)',
-                'description' => 'विश्व की अद्वितीय ५७ फीट उत्तुंग एक पाषाण गोमटेश्वर बाहुबली स्वामी की विशाल पद्मासन/खड्गासन प्रतिमा।',
-                'phone' => '+91 8176 257226',
-                'manager' => 'श्री क्षेत्र सेवा समिति, श्रवणबेलगोला',
-                'image' => '/images/jain/temple_shikhar.jpg',
-                'map_query' => 'Shravanabelagola Karnataka',
-                'is_featured' => false,
-            ],
-            [
-                'id' => 6,
-                'name' => 'श्री पार्श्वनाथ तीर्थ भेलूपुर',
-                'state' => 'उत्तर प्रदेश (वाराणसी)',
-                'tirthankara' => 'भगवान पार्श्वनाथ (२३वें तीर्थंकर)',
-                'description' => 'भगवान पार्श्वनाथ की गर्भ, जन्म एवं तप कल्याणक स्थली। वर्तमान चातुर्मास / वर्षा योग केंद्र।',
-                'phone' => '+91 9415201372',
-                'manager' => 'भेलूपुर दिगम्बर जैन समाज कार्यालय',
-                'image' => '/images/jain/temple_shikhar.jpg',
-                'map_query' => 'Bhelupur Jain Mandir Varanasi UP',
-                'is_featured' => true,
-            ]
-        ];
+        // Same data as /tirth (config/tirth.php), in the shape the home page carousel uses
+        $tirthList = Tirth::all()->map(fn($t) => [
+            'id' => $t['slug'],
+            'name' => $t['name'],
+            'state' => $t['state_line'],
+            'tirthankara' => $t['tirthankara'],
+            'description' => $t['description'],
+            'phone' => $t['phone'],
+            'manager' => $t['manager'],
+            'image' => $t['image'],
+            'map_query' => $t['map_query'],
+            'url' => $t['url'],
+            'is_featured' => $t['featured'],
+        ])->values()->all();
 
         // 13. Portal Counts & Statistics
         $stats = [

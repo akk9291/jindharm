@@ -118,3 +118,27 @@
 .jd-logo { display: block; height: 64px; width: auto; flex: none; }
 .jd-footer .jd-logo { height: 88px; }
 @media (max-width: 600px) { .jd-header .jd-logo { height: 52px; } }
+
+/* Language switch (top bar) */
+.jd-lang { display: inline-flex; align-items: center; gap: 6px; }
+.jd-lang a { padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+.jd-lang a.is-on { background: var(--jd-saffron); color: #fff !important; text-decoration: none; }
+.jd-lang span { color: var(--jd-peach-2); }
+@media (max-width: 600px) { .jd-topbar .jd-help { display: none; } }
+
+/* Header logo without the name/tagline beside it */
+.jd-header .jd-logo-lg { height: 80px; }
+@media (max-width: 600px) { .jd-header .jd-logo-lg { height: 60px; } }
+
+/* Search: last item of the menu row on desktop, beside the menu button on mobile */
+.jd-nav > li.jd-search-li { margin-left: 6px; }
+@media (max-width: 960px) {
+    .jd-nav > li.jd-search-li { margin: 6px 0 0; }
+}
+
+/* Medium screens: tighter menu so the search icon stays on the same line */
+@media (min-width: 961px) and (max-width: 1280px) {
+    .jd-nav { font-size: 15px; gap: 2px; }
+    .jd-nav > li > a { padding: 10px 8px; }
+    .jd-nav > li.jd-search-li { margin-left: 2px; }
+}

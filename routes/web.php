@@ -18,6 +18,7 @@ use App\Http\Controllers\Frontend\FestivalController;
 use App\Http\Controllers\Frontend\SearchController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\QuoteController;
+use App\Http\Controllers\Frontend\TirthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -75,6 +76,34 @@ Route::get('/search', [SearchController::class, 'index'])->name('search');
 // CMS Pages & Contact
 Route::get('/pages/{slug}', [PageController::class, 'show'])->name('pages.show');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+
+// Run the jindharma.com import from the browser — only when APP_ENV=local and only from this computer.
+// e.g. /_dev/import-jindharma/posts?page=1&per=20   (steps: posts|pdfs|pages|saints|videos|audio|photos)
+if (app()->environment('local')) {
+    Route::get('/_dev/import-jindharma/{step}', function (string $step) {
+        abort_unless(in_array(request()->ip(), ['127.0.0.1', '::1'], true), 403);
+        @set_time_limit(0);
+        \Illuminate\Support\Facades\Artisan::call('jindharma:import', array_filter([
+            'step' => $step,
+            '--page' => (int) request('page', 1),
+            '--per' => (int) request('per', 20),
+            '--download-files' => request()->boolean('files'),
+        ]));
+        return response(\Illuminate\Support\Facades\Artisan::output(), 200)->header('Content-Type', 'text/plain; charset=utf-8');
+    })->where('step', 'posts|pdfs|pages|saints|videos|audio|photos|menu|hero');
+}
+
+// Tirth Kshetra directory (data: config/tirth.php)
+Route::get('/tirth', [TirthController::class, 'index'])->name('tirth.index');
+Route::get('/tirth/{slug}', [TirthController::class, 'show'])->name('tirth.show');
+
+// Language switch: /lang/hi or /lang/en (remembered in the session)
+Route::get('/lang/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, ['hi', 'en'], true), 404);
+    session(['locale' => $locale]);
+    $back = url()->previous();
+    return redirect(str_starts_with($back, url('/')) && !str_contains($back, '/lang/') ? $back : route('home'));
+})->name('lang.switch');
 Route::post('/contact/send', [PageController::class, 'sendContact'])->name('contact.send');
 
 // Friendly Route Aliases & Redirects

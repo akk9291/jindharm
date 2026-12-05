@@ -24,16 +24,16 @@
     };
 
     $s = $siteSettings ?? [];
-    $siteName  = $s['website_name'] ?? 'जिनधर्म संघ';
-    $tagline   = $s['site_tagline'] ?? 'अहिंसा परमो धर्मः · जियो और जीने दो';
+    $siteName  = $s['website_name'] ?? __('जिनधर्म संघ');
+    $tagline   = $s['site_tagline'] ?? __('अहिंसा परमो धर्मः · जियो और जीने दो');
     $phone     = $s['contact_mobile'] ?? '+91-9876543210';
     $email     = $s['contact_email'] ?? 'info@jindharm.org';
-    $address   = $s['contact_address'] ?? '102, श्री दिगम्बर जैन बड़ा मंदिर परिसर, अहिंसा मार्ग, नई दिल्ली – 110002';
-    $about     = $s['footer_about'] ?? 'भगवान महावीर के अहिंसा, अनेकांत और अपरिग्रह के सिद्धांतों पर आधारित डिजिटल मंच — प्रामाणिक ग्रंथ, संत परिचय, विहार स्थिति एवं दैनिक पंचांग।';
+    $address   = $s['contact_address'] ?? __('102, श्री दिगम्बर जैन बड़ा मंदिर परिसर, अहिंसा मार्ग, नई दिल्ली – 110002');
+    $about     = $s['footer_about'] ?? __('भगवान महावीर के अहिंसा, अनेकांत और अपरिग्रह के सिद्धांतों पर आधारित डिजिटल मंच — प्रामाणिक ग्रंथ, संत परिचय, विहार स्थिति एवं दैनिक पंचांग।');
     $waNumber  = !empty($s['social_whatsapp']) ? preg_replace('/[^0-9]/', '', $s['social_whatsapp']) : null;
-    $waJoinUrl = $s['whatsapp_channel_url'] ?? ($waNumber ? 'https://wa.me/' . $waNumber . '?text=' . urlencode('जय जिनेन्द्र, मुझे दैनिक सुविचार व समाचार से जोड़ें।') : route('contact'));
+    $waJoinUrl = $s['whatsapp_channel_url'] ?? ($waNumber ? 'https://wa.me/' . $waNumber . '?text=' . urlencode(__('जय जिनेन्द्र, मुझे दैनिक सुविचार व समाचार से जोड़ें।')) : route('contact'));
 
-    $todayLabel = \Carbon\Carbon::now()->locale('hi')->translatedFormat('l, d F Y');
+    $todayLabel = \Carbon\Carbon::now()->locale(app()->getLocale())->translatedFormat('l, d F Y');
 
     // Panchang
     $p = $todayPanchang ?? null;
@@ -47,25 +47,25 @@
     $festName = isset($todayFestival) && $todayFestival ? $tr($todayFestival->festival_name) : '';
 
     // Quote
-    $qText   = $todayQuote ? $tr($todayQuote->quote_text) : 'क्रोध को शांति से, मान को नम्रता से, माया को सरलता से और लोभ को संतोष से जीतें।';
-    $qAuthor = $todayQuote ? ($tr($todayQuote->author) ?: 'भगवान महावीर स्वामी') : 'भगवान महावीर स्वामी';
+    $qText   = $todayQuote ? $tr($todayQuote->quote_text) : __('क्रोध को शांति से, मान को नम्रता से, माया को सरलता से और लोभ को संतोष से जीतें।');
+    $qAuthor = $todayQuote ? ($tr($todayQuote->author) ?: __('भगवान महावीर स्वामी')) : __('भगवान महावीर स्वामी');
     $qShare  = 'https://api.whatsapp.com/send?text=' . urlencode('✨ ' . $qText . "\n— " . $qAuthor . "\n\n" . url('/'));
 
     // Varsha Yog / Sangh vihar (managed in Admin › Sangh & Vihar)
-    $vTitle    = $s['vihar_section_title'] ?? '२८ वां अनेक कल्याणक भूमि वर्षा योग २०२६';
-    $vTirth    = $s['vihar_tirth_location'] ?? 'श्री पार्श्वनाथ दिगंबर जैन तीर्थ क्षेत्र भेलूपुर वाराणसी (उत्तर प्रदेश)';
-    $vSub      = $s['vihar_tirth_subtitle'] ?? 'गर्भ, जन्म, तप कल्याणक भूमि';
+    $vTitle    = $s['vihar_section_title'] ?? __('२८ वां अनेक कल्याणक भूमि वर्षा योग २०२६');
+    $vTirth    = $s['vihar_tirth_location'] ?? __('श्री पार्श्वनाथ दिगंबर जैन तीर्थ क्षेत्र भेलूपुर वाराणसी (उत्तर प्रदेश)');
+    $vSub      = $s['vihar_tirth_subtitle'] ?? __('गर्भ, जन्म, तप कल्याणक भूमि');
     $vPoster   = $img($s['vihar_poster_image'] ?? null, 'images/jain/varsha_yog_poster_cropped.jpg');
-    $vAshish   = $s['vihar_ashish_chhav'] ?? 'महासमाधि धारक परम पूज्य आचार्यश्री 108 विद्यासागर जी महामुनिराज';
-    $vAashir   = $s['vihar_aashirwad_pradata'] ?? 'परम पूज्य आचार्यश्री 108 समयसागर जी महामुनिराज';
-    $vSanidhya = $s['vihar_punyavardhan_sanidhya'] ?? 'परम पूज्य मुनिश्री 108 धर्मसागर जी महाराज, परम पूज्य मुनिश्री 108 भावसागर जी महाराज';
-    $vDisha    = $s['vihar_disha'] ?? 'वाराणसी से अयोध्या जी की ओर';
-    $vRatri    = $s['vihar_ratri_vishram'] ?? 'दिगम्बर जैन धर्मशाला, जौनपुर';
-    $vAahar    = $s['vihar_aahar_charya'] ?? 'प्रातः ०९:३० बजे, श्री आदिनाथ जिनालय परिसर';
-    $vStay     = $s['vihar_current_stay'] ?? 'भेलूपुर जैन मन्दिर, वाराणसी';
+    $vAshish   = $s['vihar_ashish_chhav'] ?? __('महासमाधि धारक परम पूज्य आचार्यश्री 108 विद्यासागर जी महामुनिराज');
+    $vAashir   = $s['vihar_aashirwad_pradata'] ?? __('परम पूज्य आचार्यश्री 108 समयसागर जी महामुनिराज');
+    $vSanidhya = $s['vihar_punyavardhan_sanidhya'] ?? __('परम पूज्य मुनिश्री 108 धर्मसागर जी महाराज, परम पूज्य मुनिश्री 108 भावसागर जी महाराज');
+    $vDisha    = $s['vihar_disha'] ?? __('वाराणसी से अयोध्या जी की ओर');
+    $vRatri    = $s['vihar_ratri_vishram'] ?? __('दिगम्बर जैन धर्मशाला, जौनपुर');
+    $vAahar    = $s['vihar_aahar_charya'] ?? __('प्रातः ०९:३० बजे, श्री आदिनाथ जिनालय परिसर');
+    $vStay     = $s['vihar_current_stay'] ?? __('भेलूपुर जैन मन्दिर, वाराणसी');
     $vActive   = ($s['vihar_status_active'] ?? '1') == '1';
     $vWebsite  = $s['vihar_website_url'] ?? 'www.jindharma.com';
-    $vYoutube  = $s['vihar_youtube_text'] ?? 'जैन धर्म वाणी, एवं जैन वर्ल्ड विद्या';
+    $vYoutube  = $s['vihar_youtube_text'] ?? __('जैन धर्म वाणी, एवं जैन वर्ल्ड विद्या');
     $vMap      = $s['vihar_map_link'] ?? 'https://maps.google.com/?q=' . urlencode($vTirth);
     $vQr       = $s['vihar_qr_link'] ?? 'https://linktr.ee/Jindharmmatter';
     $vWebHref  = \Illuminate\Support\Str::startsWith($vWebsite, ['http://', 'https://']) ? $vWebsite : 'https://' . $vWebsite;
@@ -73,13 +73,13 @@
     $vContacts = is_array($rawC) ? $rawC : json_decode($rawC, true);
     if (!is_array($vContacts) || empty($vContacts)) {
         $vContacts = [
-            ['name' => 'रामू भैया नौहटा', 'phone' => '7879068125'],
-            ['name' => 'राघव जैन भोपाल', 'phone' => '6260151350'],
-            ['name' => 'श्री आर.सी. जैन', 'phone' => '9415201372'],
-            ['name' => 'श्री विनोद कुमार जैन (चांदी वाले)', 'phone' => '7376895750'],
-            ['name' => 'सौरभ कुमार जैन', 'phone' => '9415222071'],
-            ['name' => 'राहुल कुमार जैन', 'phone' => '9984226644'],
-            ['name' => 'संजय जैन', 'phone' => '6388234656'],
+            ['name' => __('रामू भैया नौहटा'), 'phone' => '7879068125'],
+            ['name' => __('राघव जैन भोपाल'), 'phone' => '6260151350'],
+            ['name' => __('श्री आर.सी. जैन'), 'phone' => '9415201372'],
+            ['name' => __('श्री विनोद कुमार जैन (चांदी वाले)'), 'phone' => '7376895750'],
+            ['name' => __('सौरभ कुमार जैन'), 'phone' => '9415222071'],
+            ['name' => __('राहुल कुमार जैन'), 'phone' => '9984226644'],
+            ['name' => __('संजय जैन'), 'phone' => '6388234656'],
         ];
     }
     $vShare = 'https://api.whatsapp.com/send?text=' . urlencode("🪷 {$vTitle} 🪷\n📍 {$vTirth}\n\n• दिशा: {$vDisha}\n• रात्रि विश्राम: {$vRatri}\n• आहार चर्या: {$vAahar}\n• वर्तमान प्रवास: {$vStay}\n\n" . url('/'));
@@ -96,44 +96,44 @@
         return is_array($f) ? ($f['url'] ?? $f['path'] ?? null) : (is_string($f) ? $f : null);
     };
     $mediaTabs = [
-        'pravachan' => ['label' => 'प्रवचन', 'more' => 'सभी प्रवचन देखें', 'url' => route('pravachans.index'), 'items' => []],
-        'bhajan'    => ['label' => 'भजन व स्तुति', 'more' => 'सभी भजन व आरती', 'url' => route('bhajans.index'), 'items' => []],
-        'pdf'       => ['label' => 'PDF', 'more' => 'पूरा PDF पुस्तकालय', 'url' => route('gallery.pdfs'), 'items' => []],
-        'video'     => ['label' => 'वीडियो', 'more' => 'सभी वीडियो देखें', 'url' => route('gallery.videos'), 'items' => []],
+        'pravachan' => ['label' => __('प्रवचन'), 'more' => __('सभी प्रवचन देखें'), 'url' => route('pravachans.index'), 'items' => []],
+        'bhajan'    => ['label' => __('भजन व स्तुति'), 'more' => __('सभी भजन व आरती'), 'url' => route('bhajans.index'), 'items' => []],
+        'pdf'       => ['label' => 'PDF', 'more' => __('पूरा PDF पुस्तकालय'), 'url' => route('gallery.pdfs'), 'items' => []],
+        'video'     => ['label' => __('वीडियो'), 'more' => __('सभी वीडियो देखें'), 'url' => route('gallery.videos'), 'items' => []],
     ];
     foreach (($pravachans ?? collect()) as $c) {
-        $mediaTabs['pravachan']['items'][] = ['title' => $c->getLocalized('title'), 'by' => $c->getLocalized('author') ?: 'पूज्य संत', 'meta' => 'प्रवचन' . ($c->publish_date ? ' · ' . $c->publish_date->format('d M Y') : ''), 'url' => route('pravachans.show', $c->slug ?: $c->id), 'icon' => 'play'];
+        $mediaTabs['pravachan']['items'][] = ['title' => $c->getLocalized('title'), 'by' => $c->getLocalized('author') ?: __('पूज्य संत'), 'meta' => __('प्रवचन') . ($c->publish_date ? ' · ' . $c->publish_date->format('d M Y') : ''), 'url' => route('pravachans.show', $c->slug ?: $c->id), 'icon' => 'play'];
     }
     foreach (($bhajans ?? collect()) as $c) {
-        $mediaTabs['bhajan']['items'][] = ['title' => $c->getLocalized('title'), 'by' => $c->getLocalized('author') ?: 'भक्ति संगीत', 'meta' => $c->audios ? 'ऑडियो' : 'बोल', 'url' => route('bhajans.show', $c->slug ?: $c->id), 'icon' => 'play'];
+        $mediaTabs['bhajan']['items'][] = ['title' => $c->getLocalized('title'), 'by' => $c->getLocalized('author') ?: __('भक्ति संगीत'), 'meta' => $c->audios ? __('ऑडियो') : __('बोल'), 'url' => route('bhajans.show', $c->slug ?: $c->id), 'icon' => 'play'];
     }
     foreach (($pdfLibrary ?? collect()) as $c) {
-        $mediaTabs['pdf']['items'][] = ['title' => $c->getLocalized('title'), 'by' => $c->getLocalized('author') ?: 'आचार्य परम्परा', 'meta' => 'PDF डाउनलोड', 'url' => $firstFile($c->pdfs) ?: route('gallery.pdfs'), 'icon' => 'down'];
+        $mediaTabs['pdf']['items'][] = ['title' => $c->getLocalized('title'), 'by' => $c->getLocalized('author') ?: __('आचार्य परम्परा'), 'meta' => __('PDF डाउनलोड'), 'url' => $firstFile($c->pdfs) ?: route('gallery.pdfs'), 'icon' => 'down'];
     }
     foreach (($videos ?? collect()) as $c) {
-        $mediaTabs['video']['items'][] = ['title' => $c->getLocalized('title'), 'by' => $c->getLocalized('author') ?: 'पूज्य संत', 'meta' => 'वीडियो', 'url' => $firstFile($c->videos) ?: route('gallery.videos'), 'icon' => 'play'];
+        $mediaTabs['video']['items'][] = ['title' => $c->getLocalized('title'), 'by' => $c->getLocalized('author') ?: __('पूज्य संत'), 'meta' => __('वीडियो'), 'url' => $firstFile($c->videos) ?: route('gallery.videos'), 'icon' => 'play'];
     }
 
     // Hero slides
     $slides = [
-        ['tag' => 'सत्य · अहिंसा · अपरिग्रह · अनेकांत', 'title' => $siteName . ' पावन पोर्टल', 'text' => 'ग्रंथ, भजन, प्रवचन, तीर्थ क्षेत्र, संत विहार और दैनिक पंचांग — जैन धर्म की सम्पूर्ण जानकारी अब एक ही स्थान पर।', 'cta1' => ['स्वाध्याय प्रारंभ करें', route('granths.index')], 'cta2' => ['संत विहार देखें', route('sangh-vihar')], 'img' => asset('images/jain/muni_vidyasagar.jpg'), 'fit' => 'cover'],
-        ['tag' => 'लाइव · वर्षा योग', 'title' => $vTitle, 'text' => $vTirth . ' — ' . $vSub . '।', 'cta1' => ['पूरा पोस्टर देखें', $vPoster], 'cta2' => ['लोकेशन देखें', $vMap], 'img' => $vPoster, 'fit' => 'contain'],
-        ['tag' => 'मांगलिक आयोजन', 'title' => 'आगामी धार्मिक कार्यक्रम', 'text' => 'पंचकल्याणक, विधान, शिविर एवं धर्मसभाओं की तिथियाँ और स्थान — एक ही कैलेंडर में।', 'cta1' => ['कार्यक्रम कैलेंडर देखें', route('events.index')], 'cta2' => ['अपना कार्यक्रम भेजें', route('contact')], 'img' => asset('images/jain/temple_shikhar.jpg'), 'fit' => 'cover'],
+        ['tag' => __('सत्य · अहिंसा · अपरिग्रह · अनेकांत'), 'title' => $siteName . __(' पावन पोर्टल'), 'text' => __('ग्रंथ, भजन, प्रवचन, तीर्थ क्षेत्र, संत विहार और दैनिक पंचांग — जैन धर्म की सम्पूर्ण जानकारी अब एक ही स्थान पर।'), 'cta1' => [__('स्वाध्याय प्रारंभ करें'), route('granths.index')], 'cta2' => [__('संत विहार देखें'), route('sangh-vihar')], 'img' => asset('storage/jindharma/site/6594c3c8-whatsapp-image-2023-10-29-at-52101-pm.jpeg'), 'fit' => 'portrait', 'alt' => __('संत शिरोमणि आचार्य गुरुवर श्री विद्यासागर जी महाराज')],
+        ['tag' => __('लाइव · वर्षा योग'), 'title' => $vTitle, 'text' => $vTirth . ' — ' . $vSub . __('।'), 'cta1' => [__('पूरा पोस्टर देखें'), $vPoster], 'cta2' => [__('लोकेशन देखें'), $vMap], 'img' => $vPoster, 'fit' => 'contain'],
+        ['tag' => __('मांगलिक आयोजन'), 'title' => __('आगामी धार्मिक कार्यक्रम'), 'text' => __('पंचकल्याणक, विधान, शिविर एवं धर्मसभाओं की तिथियाँ और स्थान — एक ही कैलेंडर में।'), 'cta1' => [__('कार्यक्रम कैलेंडर देखें'), route('events.index')], 'cta2' => [__('अपना कार्यक्रम भेजें'), route('contact')], 'img' => asset('images/jain/temple_shikhar.jpg'), 'fit' => 'cover'],
     ];
 
     $categories = [
-        ['ग्रंथ एवं शास्त्र', 'आगम · सिद्धांत · स्वाध्याय', route('granths.index'), 'book', ($stats['granths'] ?? 0)],
-        ['भजन, आरती, स्तोत्र', 'बोल · ऑडियो · पूजा', route('bhajans.index'), 'music', ($stats['bhajans'] ?? 0)],
-        ['प्रवचन', 'संत अनुसार · विषय अनुसार', route('pravachans.index'), 'mic', ($stats['pravachans'] ?? 0)],
-        ['सुविचार', 'दैनिक संदेश · संग्रह', route('suvichar.index'), 'quote', ($stats['quotes'] ?? 0)],
-        ['संत एवं विहार', 'परिचय · लाइव विहार स्थिति', route('sangh-vihar'), 'user', ($stats['saints'] ?? 0)],
-        ['तीर्थ क्षेत्र', 'राज्य अनुसार · संपर्क · सुविधाएँ', '#tirth', 'temple', ($stats['tirth'] ?? 0)],
-        ['पंचांग एवं पर्व', 'तिथि · व्रत · त्योहार', route('panchang.index'), 'calendar', 0],
-        ['समाचार', 'दैनिक अपडेट · तीर्थ समाचार', route('news.index'), 'news', ($stats['news'] ?? 0)],
-        ['कार्यक्रम', 'विधान · पंचकल्याणक · शिविर', route('events.index'), 'flag', 0],
-        ['वीडियो', 'प्रवचन वीडियो · वृत्तचित्र', route('gallery.videos'), 'video', ($stats['videos'] ?? 0)],
-        ['फोटो दीर्घा', 'तीर्थ वंदना · संत दर्शन', route('gallery.photos'), 'image', 0],
-        ['PDF पुस्तकालय', 'ग्रंथ · पत्रिकाएँ डाउनलोड', route('gallery.pdfs'), 'pdf', ($stats['pdfs'] ?? 0)],
+        [__('ग्रंथ एवं शास्त्र'), __('आगम · सिद्धांत · स्वाध्याय'), route('granths.index'), 'book', ($stats['granths'] ?? 0)],
+        [__('भजन, आरती, स्तोत्र'), __('बोल · ऑडियो · पूजा'), route('bhajans.index'), 'music', ($stats['bhajans'] ?? 0)],
+        [__('प्रवचन'), __('संत अनुसार · विषय अनुसार'), route('pravachans.index'), 'mic', ($stats['pravachans'] ?? 0)],
+        [__('सुविचार'), __('दैनिक संदेश · संग्रह'), route('suvichar.index'), 'quote', ($stats['quotes'] ?? 0)],
+        [__('संत एवं विहार'), __('परिचय · लाइव विहार स्थिति'), route('sangh-vihar'), 'user', ($stats['saints'] ?? 0)],
+        [__('तीर्थ क्षेत्र'), __('राज्य अनुसार · संपर्क · सुविधाएँ'), route('tirth.index'), 'temple', ($stats['tirth'] ?? 0)],
+        [__('पंचांग एवं पर्व'), __('तिथि · व्रत · त्योहार'), route('panchang.index'), 'calendar', 0],
+        [__('समाचार'), __('दैनिक अपडेट · तीर्थ समाचार'), route('news.index'), 'news', ($stats['news'] ?? 0)],
+        [__('कार्यक्रम'), __('विधान · पंचकल्याणक · शिविर'), route('events.index'), 'flag', 0],
+        [__('वीडियो'), __('प्रवचन वीडियो · वृत्तचित्र'), route('gallery.videos'), 'video', ($stats['videos'] ?? 0)],
+        [__('फोटो दीर्घा'), __('तीर्थ वंदना · संत दर्शन'), route('gallery.photos'), 'image', 0],
+        [__('PDF पुस्तकालय'), __('ग्रंथ · पत्रिकाएँ डाउनलोड'), route('gallery.pdfs'), 'pdf', ($stats['pdfs'] ?? 0)],
     ];
 
     $icons = [
@@ -162,11 +162,11 @@
     $svg = fn($name, $size = 22, $extra = '') => '<svg width="'.$size.'" height="'.$size.'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" '.$extra.'>'.($icons[$name] ?? '').'</svg>';
 @endphp
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $siteName }} | जैन धर्म — ग्रंथ, भजन, प्रवचन, तीर्थ क्षेत्र एवं दैनिक पंचांग</title>
+    <title>{{ $siteName }} {{ __('| जैन धर्म — ग्रंथ, भजन, प्रवचन, तीर्थ क्षेत्र एवं दैनिक पंचांग') }}</title>
     <meta name="description" content="{{ $about }}">
     <link rel="canonical" href="{{ url('/') }}">
     <meta property="og:type" content="website">
@@ -233,9 +233,14 @@
         .hero-frame{height:clamp(300px,38vw,440px);border-radius:24px;background:var(--peach);border:8px solid #fff;box-shadow:0 20px 50px rgba(124,45,18,.18);overflow:hidden}
         .hero-frame img{width:100%;height:100%;object-fit:cover}
         .hero-frame img.contain{object-fit:contain;background:#FFFBF5}
+        .hero-frame.is-portrait{background:radial-gradient(circle at 50% 40%,#7C2D12 0%,#431407 70%)}
+        .hero-frame img.portrait{object-fit:contain;object-position:center top;height:calc(100% - 70px);padding-top:10px}
+        .hero-frame.is-portrait + .hero-note{bottom:-48px;padding:12px 20px}
+        .hero-media:has(.is-portrait){margin-bottom:30px}
         .hero-note{position:absolute;left:24px;right:24px;bottom:-22px;background:var(--brown);color:#fff;border-radius:16px;padding:14px 20px;display:flex;gap:14px;align-items:center}
         .hero-note small{display:block;font-size:13px;font-weight:700;color:var(--peach-2)}
         .hero-note span{font-size:16px;font-weight:600;line-height:1.45}
+        .hero-note .haiku{font-family:var(--serif);font-size:17px;line-height:1.5}
         .slide{display:none}.slide.on{display:contents}
 
         /* Search band */
@@ -393,10 +398,10 @@
 <main id="main">
 
 {{-- 1. Hero slider --}}
-<section class="hero" aria-label="मुख्य बैनर" aria-roledescription="carousel">
+<section class="hero" aria-label="{{ __('मुख्य बैनर') }}" aria-roledescription="carousel">
     <div class="wrap" id="hero">
         @foreach($slides as $i => $sl)
-            <div class="slide {{ $i === 0 ? 'on' : '' }}" data-slide="{{ $i }}" role="group" aria-roledescription="slide" aria-label="बैनर {{ $i + 1 }} / {{ count($slides) }}">
+            <div class="slide {{ $i === 0 ? 'on' : '' }}" data-slide="{{ $i }}" role="group" aria-roledescription="slide" aria-label="{{ __('बैनर') }} {{ $i + 1 }} / {{ count($slides) }}">
                 <div class="hero-text">
                     <span class="hero-tag">{{ $sl['tag'] }}</span>
                     @if($i === 0)
@@ -410,21 +415,21 @@
                         <a href="{{ $sl['cta2'][1] }}" class="btn btn-outline" @if(\Illuminate\Support\Str::startsWith($sl['cta2'][1], 'http') && !\Illuminate\Support\Str::startsWith($sl['cta2'][1], url('/'))) target="_blank" rel="noopener" @endif>{{ $sl['cta2'][0] }}</a>
                     </div>
                     <div class="hero-ctrl">
-                        <button type="button" class="icon-btn" data-hero="prev" aria-label="पिछला बैनर">{!! $svg('left', 20) !!}</button>
+                        <button type="button" class="icon-btn" data-hero="prev" aria-label="{{ __('पिछला बैनर') }}">{!! $svg('left', 20) !!}</button>
                         <div class="dots">
                             @foreach($slides as $j => $_)
-                                <button type="button" class="dot {{ $j === $i ? 'on' : '' }}" data-go="{{ $j }}" aria-label="बैनर {{ $j + 1 }}"></button>
+                                <button type="button" class="dot {{ $j === $i ? 'on' : '' }}" data-go="{{ $j }}" aria-label="{{ __('बैनर') }} {{ $j + 1 }}"></button>
                             @endforeach
                         </div>
-                        <button type="button" class="icon-btn" data-hero="next" aria-label="अगला बैनर">{!! $svg('right', 20) !!}</button>
+                        <button type="button" class="icon-btn" data-hero="next" aria-label="{{ __('अगला बैनर') }}">{!! $svg('right', 20) !!}</button>
                         <span style="font-size:15px;color:var(--muted);font-weight:600">{{ $i + 1 }} / {{ count($slides) }}</span>
                     </div>
                 </div>
                 <div class="hero-media">
-                    <div class="hero-frame"><img src="{{ $sl['img'] }}" alt="{{ $sl['title'] }}" class="{{ $sl['fit'] === 'contain' ? 'contain' : '' }}" @if($i > 0) loading="lazy" @endif></div>
+                    <div class="hero-frame {{ $sl['fit'] === 'portrait' ? 'is-portrait' : '' }}"><img src="{{ $sl['img'] }}" alt="{{ $sl['alt'] ?? $sl['title'] }}" class="{{ in_array($sl['fit'], ['contain', 'portrait']) ? $sl['fit'] : '' }}" @if($i > 0) loading="lazy" @endif></div>
                     <div class="hero-note">
                         <span style="color:var(--peach-2);display:flex">{!! $svg('lamp', 28) !!}</span>
-                        <div><small>दैनिक प्रेरणा</small><span>"अप्प दीपो भव — अपनी आत्मा के स्वयं दीपक बनें।"</span></div>
+                        <div><small>{{ __('हाइकू') }}</small><span class="haiku" lang="hi">भले दूर हूं<br>पास बुला लेता<br>अपनापन</span></div>
                     </div>
                 </div>
             </div>
@@ -435,34 +440,34 @@
 {{-- 2. Search --}}
 <section class="search-band">
     <div class="wrap">
-        <span style="font-size:15px;letter-spacing:.08em;color:var(--peach)">सत्य · अहिंसा · अपरिग्रह · अनेकांत</span>
-        <h2>आप क्या खोजना चाहते हैं?</h2>
-        <p>ग्रंथ, भजन, प्रवचन, संत, समाचार — सब कुछ एक ही जगह से खोजें।</p>
-        <div class="scat" role="group" aria-label="किसमें खोजें">
-            @foreach([['all','सब कुछ','ग्रंथ, भजन, संत या कोई भी शब्द लिखें…'],['granth','ग्रंथ','ग्रंथ का नाम या रचयिता — जैसे समयसार'],['bhajan','भजन / आरती','भजन, आरती या स्तोत्र का नाम'],['pravachan','प्रवचन','संत का नाम या प्रवचन का विषय'],['saint','संत','आचार्य / मुनि / आर्यिका का नाम'],['news','समाचार','समाचार खोजें'],['event','कार्यक्रम','कार्यक्रम या स्थान का नाम']] as $k => $c)
+        <span style="font-size:15px;letter-spacing:.08em;color:var(--peach)">{{ __('सत्य · अहिंसा · अपरिग्रह · अनेकांत') }}</span>
+        <h2>{{ __('आप क्या खोजना चाहते हैं?') }}</h2>
+        <p>{{ __('ग्रंथ, भजन, प्रवचन, संत, समाचार — सब कुछ एक ही जगह से खोजें।') }}</p>
+        <div class="scat" role="group" aria-label="{{ __('किसमें खोजें') }}">
+            @foreach([['all',__('सब कुछ'),__('ग्रंथ, भजन, संत या कोई भी शब्द लिखें…')],['granth',__('ग्रंथ'),__('ग्रंथ का नाम या रचयिता — जैसे समयसार')],['bhajan',__('भजन / आरती'),__('भजन, आरती या स्तोत्र का नाम')],['pravachan',__('प्रवचन'),__('संत का नाम या प्रवचन का विषय')],['saint',__('संत'),__('आचार्य / मुनि / आर्यिका का नाम')],['news',__('समाचार'),__('समाचार खोजें')],['event',__('कार्यक्रम'),__('कार्यक्रम या स्थान का नाम')]] as $k => $c)
                 <button type="button" class="pill {{ $k === 0 ? 'on' : '' }}" data-tab="{{ $c[0] }}" data-ph="{{ $c[2] }}" aria-pressed="{{ $k === 0 ? 'true' : 'false' }}">{{ $c[1] }}</button>
             @endforeach
         </div>
         <form class="sform" action="{{ route('search') }}" method="GET" role="search">
             <input type="hidden" name="tab" id="searchTab" value="all">
-            <label for="q" class="sr">खोजें</label>
-            <div class="in">{!! $svg('search', 22) !!}<input id="q" type="search" name="q" placeholder="ग्रंथ, भजन, संत या कोई भी शब्द लिखें…" required></div>
-            <button type="submit" class="btn btn-primary" style="min-height:52px;font-size:18px">खोजें</button>
+            <label for="q" class="sr">{{ __('खोजें') }}</label>
+            <div class="in">{!! $svg('search', 22) !!}<input id="q" type="search" name="q" placeholder="{{ __('ग्रंथ, भजन, संत या कोई भी शब्द लिखें…') }}" required></div>
+            <button type="submit" class="btn btn-primary" style="min-height:52px;font-size:18px">{{ __('खोजें') }}</button>
         </form>
         <div class="popular">
-            <span>लोकप्रिय:</span>
-            <a href="{{ route('search', ['q' => 'भक्तामर']) }}">भक्तामर स्तोत्र</a>
-            <a href="{{ route('search', ['q' => 'तत्त्वार्थ']) }}">तत्त्वार्थ सूत्र</a>
-            <a href="{{ route('search', ['q' => 'मेरी भावना']) }}">मेरी भावना</a>
-            <a href="#tirth">सम्मेद शिखरजी</a>
-            <a href="{{ route('panchang.index') }}">आज का पंचांग</a>
+            <span>{{ __('लोकप्रिय:') }}</span>
+            <a href="{{ route('search', ['q' => 'भक्तामर']) }}">{{ __('भक्तामर स्तोत्र') }}</a>
+            <a href="{{ route('search', ['q' => 'तत्त्वार्थ']) }}">{{ __('तत्त्वार्थ सूत्र') }}</a>
+            <a href="{{ route('search', ['q' => 'मेरी भावना']) }}">{{ __('मेरी भावना') }}</a>
+            <a href="{{ route('tirth.show', 'sammed-shikharji') }}">{{ __('सम्मेद शिखरजी') }}</a>
+            <a href="{{ route('panchang.index') }}">{{ __('आज का पंचांग') }}</a>
         </div>
     </div>
 </section>
 
 {{-- 3. Categories --}}
 <section class="wrap section" style="padding-bottom:24px">
-    <div class="sec-head"><div><div class="eyebrow">सभी श्रेणियाँ</div><h2 class="h2">किस दिशा में जाना है? एक चुनें</h2></div></div>
+    <div class="sec-head"><div><div class="eyebrow">{{ __('सभी श्रेणियाँ') }}</div><h2 class="h2">{{ __('किस दिशा में जाना है? एक चुनें') }}</h2></div></div>
     <div class="cat-grid">
         @foreach($categories as $c)
             <a href="{{ $c[2] }}" class="cat">
@@ -476,49 +481,49 @@
 
 {{-- 4. Today --}}
 <section class="wrap section" style="padding-top:32px">
-    <div class="eyebrow">आज</div>
-    <h2 class="h2" style="margin-bottom:22px">आज का दिन एक नज़र में</h2>
+    <div class="eyebrow">{{ __('आज') }}</div>
+    <h2 class="h2" style="margin-bottom:22px">{{ __('आज का दिन एक नज़र में') }}</h2>
     <div class="today">
         <div class="card warm">
-            <div class="lbl">आज का सुविचार</div>
+            <div class="lbl">{{ __('आज का सुविचार') }}</div>
             <p class="quote">"{{ $qText }}"</p>
             <div style="color:var(--muted)">— {{ $qAuthor }}</div>
             <div class="mt-auto" style="display:flex;flex-wrap:wrap;gap:8px">
-                <a href="{{ $qShare }}" target="_blank" rel="noopener" class="btn btn-green" style="min-height:44px;padding:0 16px;font-size:15px">WhatsApp पर भेजें</a>
-                <a href="{{ route('suvichar.index') }}" class="btn btn-outline" style="min-height:44px;padding:0 16px;font-size:15px;border-color:var(--peach-2)">सभी सुविचार</a>
+                <a href="{{ $qShare }}" target="_blank" rel="noopener" class="btn btn-green" style="min-height:44px;padding:0 16px;font-size:15px">{{ __('WhatsApp पर भेजें') }}</a>
+                <a href="{{ route('suvichar.index') }}" class="btn btn-outline" style="min-height:44px;padding:0 16px;font-size:15px;border-color:var(--peach-2)">{{ __('सभी सुविचार') }}</a>
             </div>
         </div>
 
         <div class="card">
-            <div class="lbl">आज का जैन पंचांग</div>
+            <div class="lbl">{{ __('आज का जैन पंचांग') }}</div>
             @if($p)
                 <div class="kv">
-                    <div><small>माह / पक्ष</small><b>{{ $pMaas ?: '—' }} · {{ $pPaksha ?: '—' }}</b></div>
-                    <div><small>तिथि</small><b>{{ $pTithi ?: '—' }}</b></div>
-                    <div><small>नक्षत्र</small><b>{{ $pNak ?: '—' }}</b></div>
-                    <div><small>सूर्योदय / सूर्यास्त</small><b>{{ $pRise ?: '—' }} / {{ $pSet ?: '—' }}</b></div>
+                    <div><small>{{ __('माह / पक्ष') }}</small><b>{{ $pMaas ?: '—' }} · {{ $pPaksha ?: '—' }}</b></div>
+                    <div><small>{{ __('तिथि') }}</small><b>{{ $pTithi ?: '—' }}</b></div>
+                    <div><small>{{ __('नक्षत्र') }}</small><b>{{ $pNak ?: '—' }}</b></div>
+                    <div><small>{{ __('सूर्योदय / सूर्यास्त') }}</small><b>{{ $pRise ?: '—' }} / {{ $pSet ?: '—' }}</b></div>
                 </div>
                 @if($festName || $pNotes)
-                    <div class="note"><strong>पर्व / व्रत:</strong> {{ $festName ?: $pNotes }}</div>
+                    <div class="note"><strong>{{ __('पर्व / व्रत:') }}</strong> {{ $festName ?: $pNotes }}</div>
                 @endif
             @else
-                <div class="empty">आज का पंचांग अभी उपलब्ध नहीं है।</div>
+                <div class="empty">{{ __('आज का पंचांग अभी उपलब्ध नहीं है।') }}</div>
             @endif
-            <a href="{{ route('panchang.index') }}" class="more mt-auto">पूरा पंचांग देखें →</a>
+            <a href="{{ route('panchang.index') }}" class="more mt-auto">{{ __('पूरा पंचांग देखें →') }}</a>
         </div>
 
         <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                <div class="lbl">लाइव संघ विहार</div>
-                @if($vActive)<span class="badge-live">अद्यतन</span>@endif
+                <div class="lbl">{{ __('लाइव संघ विहार') }}</div>
+                @if($vActive)<span class="badge-live">{{ __('अद्यतन') }}</span>@endif
             </div>
             <div style="font-size:19px;font-weight:700;line-height:1.4">{{ $vAashir }}</div>
             <div style="display:flex;flex-direction:column;gap:8px;font-size:16px">
-                <div><span style="color:var(--muted)">विहार दिशा:</span> {{ $vDisha }}</div>
-                <div><span style="color:var(--muted)">वर्तमान प्रवास:</span> {{ $vStay }}</div>
-                <div><span style="color:var(--muted)">आहार चर्या:</span> {{ $vAahar }}</div>
+                <div><span style="color:var(--muted)">{{ __('विहार दिशा:') }}</span> {{ $vDisha }}</div>
+                <div><span style="color:var(--muted)">{{ __('वर्तमान प्रवास:') }}</span> {{ $vStay }}</div>
+                <div><span style="color:var(--muted)">{{ __('आहार चर्या:') }}</span> {{ $vAahar }}</div>
             </div>
-            <a href="#varsha-yog" class="more mt-auto">वर्षा योग व पूरी विहार जानकारी →</a>
+            <a href="#varsha-yog" class="more mt-auto">{{ __('वर्षा योग व पूरी विहार जानकारी →') }}</a>
         </div>
     </div>
 </section>
@@ -527,7 +532,7 @@
 <section class="vy" id="varsha-yog">
     <div class="wrap section">
         <div class="vy-head">
-            <span class="live-pill"><span class="live-dot"></span>लाइव संघ प्रवास एवं वर्षा योग सूचना</span>
+            <span class="live-pill"><span class="live-dot"></span>{{ __('लाइव संघ प्रवास एवं वर्षा योग सूचना') }}</span>
             <h2>{{ $vTitle }}</h2>
             <div class="vy-loc">
                 <span style="display:inline-flex;gap:6px;align-items:center"><span style="color:#DC2626;display:flex">{!! $svg('pin', 18) !!}</span>{{ $vTirth }}</span>
@@ -537,47 +542,47 @@
         <div class="vy-body">
             <div class="poster">
                 <a href="{{ $vPoster }}" target="_blank" rel="noopener" class="poster-img">
-                    <img src="{{ $vPoster }}" alt="{{ $vTitle }} पोस्टर" loading="lazy">
-                    <span class="zoom">{!! $svg('search', 16) !!} क्लिक कर पूर्ण पोस्टर देखें</span>
+                    <img src="{{ $vPoster }}" alt="{{ $vTitle }} {{ __('पोस्टर') }}" loading="lazy">
+                    <span class="zoom">{!! $svg('search', 16) !!} {{ __('क्लिक कर पूर्ण पोस्टर देखें') }}</span>
                 </a>
                 <div class="poster-actions">
-                    <a href="{{ $vPoster }}" target="_blank" rel="noopener" class="pa1">बड़ा देखें</a>
-                    <a href="{{ $vPoster }}" download class="pa2">डाउनलोड</a>
-                    <a href="{{ $vShare }}" target="_blank" rel="noopener" class="pa3">शेयर</a>
-                    <a href="{{ $vMap }}" target="_blank" rel="noopener" class="pa4">लोकेशन</a>
+                    <a href="{{ $vPoster }}" target="_blank" rel="noopener" class="pa1">{{ __('बड़ा देखें') }}</a>
+                    <a href="{{ $vPoster }}" download class="pa2">{{ __('डाउनलोड') }}</a>
+                    <a href="{{ $vShare }}" target="_blank" rel="noopener" class="pa3">{{ __('शेयर') }}</a>
+                    <a href="{{ $vMap }}" target="_blank" rel="noopener" class="pa4">{{ __('लोकेशन') }}</a>
                 </div>
             </div>
             <div class="vy-right">
                 <div class="box">
-                    <div class="box-h"><h3><span class="box-ic">{!! $svg('lamp', 20) !!}</span>पूज्य संघ सानिध्य एवं पावन आशीष</h3></div>
+                    <div class="box-h"><h3><span class="box-ic">{!! $svg('lamp', 20) !!}</span>{{ __('पूज्य संघ सानिध्य एवं पावन आशीष') }}</h3></div>
                     <div class="row-list">
-                        <div style="background:#FFFBEB"><small>आशीष छांव</small><b>{{ $vAshish }}</b></div>
-                        <div style="background:var(--cream)"><small>आशीर्वाद प्रदाता</small><b>{{ $vAashir }}</b></div>
-                        <div style="background:#FAFAF9"><small>पुण्यवर्धन सानिध्य</small><b>{{ $vSanidhya }}</b></div>
+                        <div style="background:#FFFBEB"><small>{{ __('आशीष छांव') }}</small><b>{{ $vAshish }}</b></div>
+                        <div style="background:var(--cream)"><small>{{ __('आशीर्वाद प्रदाता') }}</small><b>{{ $vAashir }}</b></div>
+                        <div style="background:#FAFAF9"><small>{{ __('पुण्यवर्धन सानिध्य') }}</small><b>{{ $vSanidhya }}</b></div>
                     </div>
                 </div>
                 <div class="box hl">
                     <div class="box-h">
-                        <h3><span class="live-dot" style="width:10px;height:10px"></span>लाइव विहार स्थिति एवं दैनिक चर्या</h3>
-                        @if($vActive)<span style="font-size:13px;font-weight:700;color:#854D0E;background:#FEF9C3;border:1px solid #FDE047;padding:4px 12px;border-radius:999px">अद्यतन स्थिति</span>@endif
+                        <h3><span class="live-dot" style="width:10px;height:10px"></span>{{ __('लाइव विहार स्थिति एवं दैनिक चर्या') }}</h3>
+                        @if($vActive)<span style="font-size:13px;font-weight:700;color:#854D0E;background:#FEF9C3;border:1px solid #FDE047;padding:4px 12px;border-radius:999px">{{ __('अद्यतन स्थिति') }}</span>@endif
                     </div>
                     <div class="vgrid">
-                        <div><small>विहार दिशा</small><b>{{ $vDisha }}</b></div>
-                        <div><small>रात्रि विश्राम स्थल</small><b>{{ $vRatri }}</b></div>
-                        <div><small>आहार चर्या समय व स्थल</small><b>{{ $vAahar }}</b></div>
-                        <div style="background:var(--cream)"><small>वर्तमान पड़ाव / प्रवास</small><b style="color:#B91C1C">{{ $vStay }}</b></div>
+                        <div><small>{{ __('विहार दिशा') }}</small><b>{{ $vDisha }}</b></div>
+                        <div><small>{{ __('रात्रि विश्राम स्थल') }}</small><b>{{ $vRatri }}</b></div>
+                        <div><small>{{ __('आहार चर्या समय व स्थल') }}</small><b>{{ $vAahar }}</b></div>
+                        <div style="background:var(--cream)"><small>{{ __('वर्तमान पड़ाव / प्रवास') }}</small><b style="color:#B91C1C">{{ $vStay }}</b></div>
                     </div>
                 </div>
                 <div class="box">
                     <div class="box-h">
-                        <h3><span class="box-ic" style="background:#DCFCE7;color:#166534">{!! $svg('phone', 18) !!}</span>बहु-संपर्क सूत्र</h3>
-                        <span style="font-size:14px;color:var(--muted)">व्यवस्थापक एवं समिति पदाधिकारी · क्लिक कर कॉल करें</span>
+                        <h3><span class="box-ic" style="background:#DCFCE7;color:#166534">{!! $svg('phone', 18) !!}</span>{{ __('बहु-संपर्क सूत्र') }}</h3>
+                        <span style="font-size:14px;color:var(--muted)">{{ __('व्यवस्थापक एवं समिति पदाधिकारी · क्लिक कर कॉल करें') }}</span>
                     </div>
                     <div class="chips">
                         @foreach($vContacts as $c)
                             @php $cp = preg_replace('/[^0-9+]/', '', $c['phone'] ?? ''); @endphp
                             @if($cp)
-                                <a href="tel:{{ $cp }}" class="chip" aria-label="{{ $c['name'] ?? '' }} को कॉल करें">
+                                <a href="tel:{{ $cp }}" class="chip" aria-label="{{ __(':name को कॉल करें', ['name' => $c['name'] ?? '']) }}">
                                     <span style="color:var(--green);display:flex">{!! $svg('phone', 16) !!}</span>{{ $c['name'] ?? '' }}<em>{{ $c['phone'] }}</em>
                                 </a>
                             @endif
@@ -589,7 +594,7 @@
                         <a href="{{ $vWebHref }}" target="_blank" rel="noopener" style="font-weight:700;color:var(--ink)">{{ $vWebsite }}</a>
                         <span style="color:var(--muted)">YouTube: {{ $vYoutube }}</span>
                     </div>
-                    <a href="{{ $vQr }}" target="_blank" rel="noopener" class="btn" style="min-height:40px;padding:0 16px;font-size:14px;background:var(--saffron-dd);color:#fff">सम्पूर्ण डिजिटल सामग्री</a>
+                    <a href="{{ $vQr }}" target="_blank" rel="noopener" class="btn" style="min-height:40px;padding:0 16px;font-size:14px;background:var(--saffron-dd);color:#fff">{{ __('सम्पूर्ण डिजिटल सामग्री') }}</a>
                 </div>
             </div>
         </div>
@@ -600,7 +605,7 @@
 <section class="tint">
     <div class="wrap section two">
         <div class="main">
-            <div class="sec-head"><div><div class="eyebrow">दैनिक अपडेट</div><h2 class="h2">ताज़ा समाचार</h2></div><a href="{{ route('news.index') }}" class="more">सभी समाचार →</a></div>
+            <div class="sec-head"><div><div class="eyebrow">{{ __('दैनिक अपडेट') }}</div><h2 class="h2">{{ __('ताज़ा समाचार') }}</h2></div><a href="{{ route('news.index') }}" class="more">{{ __('सभी समाचार →') }}</a></div>
             <div class="stack">
                 @forelse(($news ?? collect())->take(4) as $n)
                     <a href="{{ route('news.show', $n->slug ?: $n->id) }}" class="news">
@@ -610,28 +615,28 @@
                             <span class="ph"></span>
                         @endif
                         <span>
-                            <small><b>{{ $n->category ? $tr($n->category->name) : 'समाचार' }}</b>@if($n->publish_date) · {{ $n->publish_date->format('d M Y') }}@endif</small>
+                            <small><b>{{ $n->category ? $tr($n->category->name) : __('समाचार') }}</b>@if($n->publish_date) · {{ $n->publish_date->format('d M Y') }}@endif</small>
                             <strong>{{ $n->getLocalized('title') }}</strong>
                         </span>
                     </a>
                 @empty
-                    <div class="empty">अभी कोई समाचार उपलब्ध नहीं है।</div>
+                    <div class="empty">{{ __('अभी कोई समाचार उपलब्ध नहीं है।') }}</div>
                 @endforelse
             </div>
         </div>
         <div class="side">
-            <div class="sec-head"><div><div class="eyebrow">मांगलिक आयोजन</div><h2 class="h2">आगामी कार्यक्रम</h2></div></div>
+            <div class="sec-head"><div><div class="eyebrow">{{ __('मांगलिक आयोजन') }}</div><h2 class="h2">{{ __('आगामी कार्यक्रम') }}</h2></div></div>
             <div class="stack">
                 @forelse(($events ?? collect())->take(3) as $e)
                     <a href="{{ route('events.show', $e->slug ?: $e->id) }}" class="event">
-                        <span class="edate">@if($e->start_date)<b>{{ $e->start_date->format('d') }}</b><small>{{ $e->start_date->locale('hi')->translatedFormat('M Y') }}</small>@else<small>तिथि</small>@endif</span>
+                        <span class="edate">@if($e->start_date)<b>{{ $e->start_date->format('d') }}</b><small>{{ $e->start_date->locale('hi')->translatedFormat('M Y') }}</small>@else<small>{{ __('तिथि') }}</small>@endif</span>
                         <span><strong>{{ $tr($e->event_name) }}</strong><span>{{ $tr($e->venue) }}</span></span>
                     </a>
                 @empty
-                    <div class="empty">कोई आगामी कार्यक्रम नहीं है।</div>
+                    <div class="empty">{{ __('कोई आगामी कार्यक्रम नहीं है।') }}</div>
                 @endforelse
             </div>
-            <a href="{{ route('events.index') }}" class="more" style="display:inline-block;margin-top:16px">पूरा कैलेंडर देखें →</a>
+            <a href="{{ route('events.index') }}" class="more" style="display:inline-block;margin-top:16px">{{ __('पूरा कैलेंडर देखें →') }}</a>
         </div>
     </div>
 </section>
@@ -639,35 +644,36 @@
 {{-- 7. Tirth carousel --}}
 <section class="wrap section" id="tirth">
     <div class="sec-head">
-        <div><div class="eyebrow">तीर्थ वंदना</div><h2 class="h2">तीर्थ क्षेत्र खोजें — राज्य चुनें</h2></div>
+        <div><div class="eyebrow">{{ __('तीर्थ वंदना') }}</div><h2 class="h2">{{ __('तीर्थ क्षेत्र खोजें — राज्य चुनें') }}</h2></div>
         <div style="display:flex;align-items:center;gap:12px">
-            <button type="button" class="icon-btn" data-track="prev" aria-label="पिछले तीर्थ">{!! $svg('left', 20) !!}</button>
-            <button type="button" class="icon-btn fill" data-track="next" aria-label="अगले तीर्थ">{!! $svg('right', 20) !!}</button>
+            <a href="{{ route('tirth.index') }}" class="more">{{ __('सभी तीर्थ →') }}</a>
+            <button type="button" class="icon-btn" data-track="prev" aria-label="{{ __('पिछले तीर्थ') }}">{!! $svg('left', 20) !!}</button>
+            <button type="button" class="icon-btn fill" data-track="next" aria-label="{{ __('अगले तीर्थ') }}">{!! $svg('right', 20) !!}</button>
         </div>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px" role="group" aria-label="राज्य चुनें" id="stateFilter">
-        <button type="button" class="pill on" data-state="" aria-pressed="true">सभी राज्य</button>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px" role="group" aria-label="{{ __('राज्य चुनें') }}" id="stateFilter">
+        <button type="button" class="pill on" data-state="" aria-pressed="true">{{ __('सभी राज्य') }}</button>
         @foreach($tirthStates as $st)
             <button type="button" class="pill" data-state="{{ $st }}" aria-pressed="false">{{ $st }}</button>
         @endforeach
     </div>
-    <div style="font-size:15px;color:var(--muted);margin-bottom:12px"><span id="tirthCount">{{ count($tirthList ?? []) }}</span> तीर्थ क्षेत्र · स्वाइप करें या तीर दबाएँ</div>
+    <div style="font-size:15px;color:var(--muted);margin-bottom:12px"><span id="tirthCount">{{ count($tirthList ?? []) }}</span> {{ __('तीर्थ क्षेत्र · स्वाइप करें या तीर दबाएँ') }}</div>
     <div class="track" id="tirthTrack">
         @foreach(($tirthList ?? []) as $t)
             <article class="tcard" data-state="{{ $stateOf($t) }}">
                 <img src="{{ $img($t['image'] ?? null) }}" alt="{{ $t['name'] }}" loading="lazy">
                 <div class="tbody">
                     <div class="k">{{ $t['state'] }}</div>
-                    <h3>{{ $t['name'] }}</h3>
+                    <h3><a href="{{ $t['url'] ?? route('tirth.index') }}" style="color:inherit">{{ $t['name'] }}</a></h3>
                     <p>{{ $t['description'] }}</p>
                     <div class="tmeta">
-                        <div>{!! $svg('lamp', 18) !!}{{ $t['tirthankara'] }}</div>
-                        <div>{!! $svg('home', 18) !!}{{ $t['manager'] }}</div>
+                        @if(!empty($t['tirthankara']))<div>{!! $svg('lamp', 18) !!}{{ $t['tirthankara'] }}</div>@endif
+                        @if(!empty($t['manager']))<div>{!! $svg('home', 18) !!}{{ $t['manager'] }}</div>@endif
                         @if(!empty($t['phone']))<div>{!! $svg('phone', 18) !!}<a href="tel:{{ preg_replace('/[^0-9+]/', '', $t['phone']) }}" style="color:var(--ink)">{{ $t['phone'] }}</a></div>@endif
                     </div>
                     <div class="tact">
-                        <a href="tel:{{ preg_replace('/[^0-9+]/', '', $t['phone'] ?? '') }}" class="a1">कॉल करें</a>
-                        <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($t['map_query'] ?? $t['name']) }}" target="_blank" rel="noopener" class="a2">रास्ता देखें</a>
+                        <a href="{{ $t['url'] ?? route('tirth.index') }}" class="a1">{{ __('पूरी जानकारी') }}</a>
+                        <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($t['map_query'] ?? $t['name']) }}" target="_blank" rel="noopener" class="a2">{{ __('रास्ता देखें') }}</a>
                     </div>
                 </div>
             </article>
@@ -679,8 +685,8 @@
 <section class="dark">
     <div class="wrap section">
         <div class="sec-head">
-            <div><div class="eyebrow">सुनें · देखें · पढ़ें</div><h2 class="h2">नवीनतम मीडिया</h2></div>
-            <div class="tabs" role="tablist" aria-label="मीडिया प्रकार">
+            <div><div class="eyebrow">{{ __('सुनें · देखें · पढ़ें') }}</div><h2 class="h2">{{ __('नवीनतम मीडिया') }}</h2></div>
+            <div class="tabs" role="tablist" aria-label="{{ __('मीडिया प्रकार') }}">
                 @foreach($mediaTabs as $key => $mt)
                     <button type="button" class="tab" role="tab" id="mt-{{ $key }}" aria-controls="mp-{{ $key }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" data-mtab="{{ $key }}">{{ $mt['label'] }}</button>
                 @endforeach
@@ -704,7 +710,7 @@
                         @endforeach
                     </div>
                 @else
-                    <div class="empty" style="border-color:#44403C;color:#D6D3D1">इस श्रेणी में अभी सामग्री नहीं है।</div>
+                    <div class="empty" style="border-color:#44403C;color:#D6D3D1">{{ __('इस श्रेणी में अभी सामग्री नहीं है।') }}</div>
                 @endif
                 <div class="mmore"><a href="{{ $mt['url'] }}">{{ $mt['more'] }} →</a></div>
             </div>
@@ -714,7 +720,7 @@
 
 {{-- 9. Saints --}}
 <section class="wrap section">
-    <div class="sec-head"><div><div class="eyebrow">त्याग एवं तपस्या</div><h2 class="h2">पूज्य साधु संघ</h2></div><a href="{{ route('sants.index') }}" class="more">सभी संत →</a></div>
+    <div class="sec-head"><div><div class="eyebrow">{{ __('त्याग एवं तपस्या') }}</div><h2 class="h2">{{ __('पूज्य साधु संघ') }}</h2></div><a href="{{ route('sants.index') }}" class="more">{{ __('सभी संत →') }}</a></div>
     <div class="sgrid">
         @forelse(($saints ?? collect())->take(6) as $saint)
             @php $cv = $saint->vihars->first(); @endphp
@@ -722,11 +728,11 @@
                 <img src="{{ $img($saint->photo, 'images/jain/muni_vidyasagar.jpg') }}" alt="{{ $tr($saint->name) }}" loading="lazy">
                 <span>
                     <b>{{ $tr($saint->name) }}</b>
-                    <small>{{ $cv ? 'वर्तमान विहार: ' . $cv->current_location : ($tr($saint->title) ?: 'पूज्य संत') }}</small>
+                    <small>{{ $cv ? __('वर्तमान विहार:') . ' ' . $cv->current_location : ($tr($saint->title) ?: __('पूज्य संत')) }}</small>
                 </span>
             </a>
         @empty
-            <div class="empty">संत परिचय शीघ्र उपलब्ध होगा।</div>
+            <div class="empty">{{ __('संत परिचय शीघ्र उपलब्ध होगा।') }}</div>
         @endforelse
     </div>
 </section>

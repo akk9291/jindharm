@@ -17,6 +17,8 @@
     $__pLine = $__p ? trim(implode(' · ', array_filter([$__tr($__p->maas), $__tr($__p->paksha), $__tr($__p->tithi)]))) : '';
     $__fest = isset($todayFestival) && $todayFestival ? $__tr($todayFestival->festival_name) : '';
     $__mode = $searchMode ?? 'modal';
+    // The home menu item always reads "Home" (whatever label it has in the Menu Builder)
+    $__isHomeUrl = fn($u) => in_array(trim((string) $u), ['/', '', url('/'), url('/') . '/', route('home')], true);
     $__isActive = function ($url) {
         $path = trim(parse_url(url($url), PHP_URL_PATH) ?? '', '/');
         $base = trim(parse_url(url('/'), PHP_URL_PATH) ?? '', '/');
@@ -44,52 +46,45 @@
     </script>
 @endif
 
-<a href="#main" class="jd-sr jd-skip">मुख्य सामग्री पर जाएँ</a>
+<a href="#main" class="jd-sr jd-skip">{{ __('मुख्य सामग्री पर जाएँ') }}</a>
 
 <div class="jd-topbar">
     <div class="jd-wrap">
         <div class="jd-row">
-            <span style="font-weight:600">{{ \Carbon\Carbon::now()->locale('hi')->translatedFormat('l, d F Y') }}</span>
+            <span style="font-weight:600">{{ \Carbon\Carbon::now()->locale(app()->getLocale())->translatedFormat('l, d F Y') }}</span>
             @if($__pLine)<span class="jd-muted">{{ $__pLine }}</span>@endif
-            @if($__fest)<span class="jd-fest">पर्व: {{ $__fest }}</span>@endif
+            @if($__fest)<span class="jd-fest">{{ __('पर्व:') }} {{ $__fest }}</span>@endif
         </div>
         <div class="jd-row">
-            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $__phone) }}">हेल्पलाइन {{ $__phone }}</a>
+            <nav class="jd-lang" aria-label="{{ __('भाषा') }}">
+                <a href="{{ route('lang.switch', 'hi') }}" lang="hi" class="{{ app()->getLocale() === 'hi' ? 'is-on' : '' }}" @if(app()->getLocale() === 'hi') aria-current="true" @endif>हिंदी</a>
+                <span aria-hidden="true">|</span>
+                <a href="{{ route('lang.switch', 'en') }}" lang="en" class="{{ app()->getLocale() === 'en' ? 'is-on' : '' }}" @if(app()->getLocale() === 'en') aria-current="true" @endif>English</a>
+            </nav>
+            <a class="jd-help" href="tel:{{ preg_replace('/[^0-9+]/', '', $__phone) }}">{{ __('हेल्पलाइन') }} {{ $__phone }}</a>
         </div>
     </div>
 </div>
 
 <header class="jd-header" id="siteHeader">
     <div class="jd-wrap">
-        <a href="{{ route('home') }}" class="jd-brand">
-            <picture><source srcset="{{ asset('images/logo.webp') }}" type="image/webp"><img src="{{ asset('images/logo.png') }}" alt="{{ $__name }} लोगो" class="jd-logo" width="73" height="64"></picture>
-            <span><span class="jd-brand-name">{{ $__name }}</span><span class="jd-brand-tag">{{ $__tag }}</span></span>
+        <a href="{{ route('home') }}" class="jd-brand" aria-label="{{ $__name }} — {{ __('होम') }}">
+            <picture><source srcset="{{ asset('images/logo.webp') }}" type="image/webp"><img src="{{ asset('images/logo.png') }}" alt="{{ $__name }}" class="jd-logo jd-logo-lg" width="91" height="80"></picture>
         </a>
 
         <div class="jd-actions">
-            @if($__mode === 'modal')
-                <button type="button" class="jd-icon-btn" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="खोजें">
-            @else
-                <a href="#q" class="jd-icon-btn" aria-label="खोजें">
-            @endif
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-            @if($__mode === 'modal')
-                </button>
-            @else
-                </a>
-            @endif
-            <button type="button" class="jd-icon-btn jd-menu-toggle" id="jdMenuToggle" aria-label="मेनू खोलें" aria-expanded="false" aria-controls="jdNav">
+            <button type="button" class="jd-icon-btn jd-menu-toggle" id="jdMenuToggle" aria-label="{{ __('मेनू खोलें') }}" aria-expanded="false" aria-controls="jdNav">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
         </div>
 
-        <ul class="jd-nav" id="jdNav" aria-label="मुख्य मेनू">
+        <ul class="jd-nav" id="jdNav" aria-label="{{ __('मुख्य मेनू') }}">
             @if(isset($headerMenu) && $headerMenu && $headerMenu->items->count() > 0)
                 @foreach($headerMenu->items as $item)
                     @php $kids = $item->children ?? collect(); @endphp
                     <li>
                         <a href="{{ url($item->url) }}" class="{{ $__isActive($item->url) ? 'is-active' : '' }}" target="{{ $item->target ?: '_self' }}" @if($kids->count()) aria-haspopup="true" @endif>
-                            {{ $item->getLocalized('label') }}
+                            {{ $__isHomeUrl($item->url) ? 'Home' : $item->getLocalized('label') }}
                             @if($kids->count())<span class="jd-caret" aria-hidden="true">▾</span>@endif
                         </a>
                         @if($kids->count())
@@ -101,23 +96,40 @@
                         @endif
                     </li>
                 @endforeach
+                @unless($headerMenu->items->contains(fn($i) => str_contains((string) $i->url, 'tirth') || ($i->children ?? collect())->contains(fn($c) => str_contains((string) $c->url, 'tirth'))))
+                    <li><a href="{{ route('tirth.index') }}" class="{{ request()->routeIs('tirth.*') ? 'is-active' : '' }}">{{ __('तीर्थ क्षेत्र') }}</a></li>
+                @endunless
             @else
-                <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">होम</a></li>
-                <li><a href="{{ route('granths.index') }}" class="{{ request()->routeIs('granths.*', 'bhajans.*', 'pravachans.*') ? 'is-active' : '' }}">ज्ञान भण्डार <span class="jd-caret" aria-hidden="true">▾</span></a>
+                <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">Home</a></li>
+                <li><a href="{{ route('granths.index') }}" class="{{ request()->routeIs('granths.*', 'bhajans.*', 'pravachans.*') ? 'is-active' : '' }}">{{ __('ज्ञान भण्डार') }} <span class="jd-caret" aria-hidden="true">▾</span></a>
                     <ul class="jd-sub">
-                        <li><a href="{{ route('granths.index') }}">ग्रंथ</a></li>
-                        <li><a href="{{ route('pravachans.index') }}">प्रवचन</a></li>
-                        <li><a href="{{ route('bhajans.index') }}">भजन व स्तुति</a></li>
-                        <li><a href="{{ route('suvichar.index') }}">सुविचार</a></li>
+                        <li><a href="{{ route('granths.index') }}">{{ __('ग्रंथ') }}</a></li>
+                        <li><a href="{{ route('pravachans.index') }}">{{ __('प्रवचन') }}</a></li>
+                        <li><a href="{{ route('bhajans.index') }}">{{ __('भजन व स्तुति') }}</a></li>
+                        <li><a href="{{ route('suvichar.index') }}">{{ __('सुविचार') }}</a></li>
                     </ul>
                 </li>
-                <li><a href="{{ route('sants.index') }}" class="{{ request()->routeIs('sants.*', 'sangh-vihar') ? 'is-active' : '' }}">संत</a></li>
-                <li><a href="{{ route('panchang.index') }}" class="{{ request()->routeIs('panchang.*', 'festivals.*') ? 'is-active' : '' }}">पंचांग</a></li>
-                <li><a href="{{ route('news.index') }}" class="{{ request()->routeIs('news.*') ? 'is-active' : '' }}">समाचार</a></li>
-                <li><a href="{{ route('events.index') }}" class="{{ request()->routeIs('events.*') ? 'is-active' : '' }}">कार्यक्रम</a></li>
-                <li><a href="{{ route('gallery.photos') }}" class="{{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">मीडिया</a></li>
-                <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'is-active' : '' }}">संपर्क</a></li>
+                <li><a href="{{ route('sants.index') }}" class="{{ request()->routeIs('sants.*', 'sangh-vihar') ? 'is-active' : '' }}">{{ __('संत') }}</a></li>
+                <li><a href="{{ route('tirth.index') }}" class="{{ request()->routeIs('tirth.*') ? 'is-active' : '' }}">{{ __('तीर्थ क्षेत्र') }}</a></li>
+                <li><a href="{{ route('panchang.index') }}" class="{{ request()->routeIs('panchang.*', 'festivals.*') ? 'is-active' : '' }}">{{ __('पंचांग') }}</a></li>
+                <li><a href="{{ route('news.index') }}" class="{{ request()->routeIs('news.*') ? 'is-active' : '' }}">{{ __('समाचार') }}</a></li>
+                <li><a href="{{ route('events.index') }}" class="{{ request()->routeIs('events.*') ? 'is-active' : '' }}">{{ __('कार्यक्रम') }}</a></li>
+                <li><a href="{{ route('gallery.photos') }}" class="{{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">{{ __('मीडिया') }}</a></li>
+                <li><a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'is-active' : '' }}">{{ __('संपर्क') }}</a></li>
             @endif
+            <li class="jd-search-li">
+                @if($__mode === 'modal')
+                    <button type="button" class="jd-icon-btn" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="{{ __('खोजें') }}">
+                @else
+                    <a href="#q" class="jd-icon-btn" aria-label="{{ __('खोजें') }}">
+                @endif
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                @if($__mode === 'modal')
+                    </button>
+                @else
+                    </a>
+                @endif
+            </li>
         </ul>
     </div>
 </header>
@@ -128,7 +140,7 @@
     if (t && n) t.addEventListener('click', function () {
         var open = n.classList.toggle('is-open');
         t.setAttribute('aria-expanded', open ? 'true' : 'false');
-        t.setAttribute('aria-label', open ? 'मेनू बंद करें' : 'मेनू खोलें');
+        t.setAttribute('aria-label', open ? @json(__('मेनू बंद करें')) : @json(__('मेनू खोलें')));
     });
     if (h) window.addEventListener('scroll', function () { h.classList.toggle('is-scrolled', window.scrollY > 20); }, { passive: true });
 })();
