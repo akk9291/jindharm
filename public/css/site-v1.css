@@ -66,6 +66,8 @@
     .jd-menu-toggle { display: inline-flex; }
     .jd-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 6px; border-top: 1px solid var(--jd-line); }
     .jd-nav.is-open { display: flex; }
+    .jd-nav.is-open { max-height: calc(100vh - 90px); max-height: var(--jd-nav-max, calc(100dvh - 90px)); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: 16px; }
+    body.jd-menu-open { overflow: hidden; }
     .jd-nav a { display: flex; width: 100%; }
     .jd-sub { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; border-left: 2px solid var(--jd-peach); border-radius: 0; margin: 0 0 6px 14px; padding: 0 0 0 6px; min-width: 0; }
 }

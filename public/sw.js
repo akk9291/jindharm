@@ -1,5 +1,5 @@
 /* जिनधर्म service worker — keeps the site usable on slow or no network. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const PAGES = 'jd-pages-' + VERSION;
 const ASSETS = 'jd-assets-' + VERSION;
 const OFFLINE_URL = '/offline.html';

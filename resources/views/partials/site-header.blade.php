@@ -137,11 +137,25 @@
 <script>
 (function () {
     var t = document.getElementById('jdMenuToggle'), n = document.getElementById('jdNav'), h = document.getElementById('siteHeader');
-    if (t && n) t.addEventListener('click', function () {
-        var open = n.classList.toggle('is-open');
+    // Mobile menu: the header is sticky, so a long open menu must scroll inside itself.
+    function fit() {
+        if (!n.classList.contains('is-open')) return;
+        var top = Math.max(0, n.getBoundingClientRect().top);
+        n.style.setProperty('--jd-nav-max', (window.innerHeight - top) + 'px');
+    }
+    function setOpen(open) {
+        n.classList.toggle('is-open', open);
+        document.body.classList.toggle('jd-menu-open', open);
         t.setAttribute('aria-expanded', open ? 'true' : 'false');
         t.setAttribute('aria-label', open ? @json(__('मेनू बंद करें')) : @json(__('मेनू खोलें')));
-    });
+        if (open) { n.scrollTop = 0; fit(); }
+    }
+    if (t && n) {
+        t.addEventListener('click', function () { setOpen(!n.classList.contains('is-open')); });
+        n.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href') && a.getAttribute('href').charAt(0) !== '#' || e.target.closest('.jd-search-li button')) setOpen(false); });
+        window.addEventListener('resize', fit);
+        window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('is-open')) setOpen(false); });
+    }
     if (h) window.addEventListener('scroll', function () { h.classList.toggle('is-scrolled', window.scrollY > 20); }, { passive: true });
 })();
 </script>
