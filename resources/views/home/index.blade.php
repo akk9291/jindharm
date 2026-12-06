@@ -179,6 +179,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/icons/favicon-32.png') }}">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/icons/icon-192.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/icons/apple-touch-icon.png') }}">
+    @include('partials.pwa-head')
     <meta name="theme-color" content="#C2410C">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -799,5 +800,6 @@
     });
 })();
 </script>
+    @include('partials.pwa-install')
 </body>
 </html>

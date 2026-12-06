@@ -26,3 +26,16 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /_upload_to_hostinger
+/_android_key
+/android/android.keystore
+/android/app
+/android/build
+/android/gradle*
+/android/*.apk
+/android/*.aab
+/android/*.idsig
+/android/settings.gradle
+/android/build.gradle
+/android/store_icon.png
+/android/manifest-checksum.txt
+/android/.gradle

@@ -7,3 +7,4 @@
     RewriteRule ^(?!public/)(.*)$ public/$1 [L]
 </IfModule>
 Options -Indexes
+AddType application/manifest+json .webmanifest

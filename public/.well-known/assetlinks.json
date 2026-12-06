@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jindharma.app",
+      "sha256_cert_fingerprints": [
+        "34:4D:BD:CA:28:91:85:7F:E1:59:C7:49:00:13:2F:ED:79:62:EC:1F:CB:5A:BF:CA:D3:EF:D1:A0:78:FE:1A:6A"
+      ]
+    }
+  }
+]
