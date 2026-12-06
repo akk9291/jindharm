@@ -28,6 +28,9 @@ jobs:
           mkdir -p ~/.bubblewrap
           echo "{\"jdkPath\":\"$JAVA_HOME\",\"androidSdkPath\":\"$ANDROID_HOME\"}" > ~/.bubblewrap/config.json
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          # Bubblewrap checks for the legacy "tools" folder in the SDK
+          [ -e "$ANDROID_HOME/tools" ] || ln -s "$ANDROID_HOME/cmdline-tools/latest" "$ANDROID_HOME/tools"
+          ls "$ANDROID_HOME" "$ANDROID_HOME/build-tools" | head -20
       - name: Decrypt signing key
         working-directory: android
         run: openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in android.keystore.enc -out android.keystore -pass env:KS_PASS
