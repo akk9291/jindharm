@@ -44,11 +44,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Custom Spiritual Frontend CSS -->
-    <link rel="stylesheet" href="{{ asset('css/frontend.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/frontend.css') }}?v={{ @filemtime(public_path('css/frontend.css')) }}">
 
     <!-- Design v1: shared header/footer + inner page theme -->
-    <link rel="stylesheet" href="{{ asset('css/site-v1.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/theme-v1.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/site-v1.css') }}?v={{ @filemtime(public_path('css/site-v1.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/theme-v1.css') }}?v={{ @filemtime(public_path('css/theme-v1.css')) }}">
 
     <!-- JSON-LD Structured Data Schema -->
     @stack('schema')

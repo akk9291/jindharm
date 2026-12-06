@@ -183,7 +183,7 @@
     <meta name="theme-color" content="#C2410C">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/site-v1.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/site-v1.css') }}?v={{ @filemtime(public_path('css/site-v1.css')) }}">
     <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root{
